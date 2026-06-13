@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartShop – login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <h2>login to Your Account</h2>
+
+    <!--
+      action: path to process_register.php in the OTHER folder.
+      The %20 encodes the space in "E-commerce db".
+      method="POST": data goes in the request body, not the URL.
+      novalidate: we handle validation in validate.js ourselves.
+    -->
+    <form
+      id="loginForm"
+      action="../E-commerce%20db/process_login.php"
+      method="POST"
+      novalidate
+    >
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" placeholder="Min 8 chars, 1 number" />
+          <button type="button" id="togglePassword" aria-label="Toggle password visibility">👁</button>
+        </div>
+
+
+        <span class="error" id="passwordError"></span>
+      </div>
+
+      <button type="submit">login</button>
+
+    </form>
+  </div>
+
+  <script src="js/validate.js"></script>
+</body>
+</html>
