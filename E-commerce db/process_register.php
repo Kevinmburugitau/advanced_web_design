@@ -62,11 +62,13 @@ $stmt = $conn->prepare("INSERT INTO users (first_name,last_name,email, password)
 $stmt->bind_param("ssss", $first_name,$last_name,$email, $hashedPassword); // "ss" = two strings
 
 if ($stmt->execute()) {
-    echo "✅ Account created successfully for: " . htmlspecialchars($email);
-    // htmlspecialchars() prevents XSS — always escape before echoing to browser
+    $_SESSION['success'] = 'Account created! Please login.';
+    header('Location: /AWD/E-commerce%20platform/login.php');
+    exit;
 } else {
-    // Duplicate email will trigger this (if you have a UNIQUE constraint on email)
-    echo "❌ Error: " . $stmt->error;
+    $_SESSION['errors'] = ['Email already registered or server error: ' . $stmt->error];
+    header('Location: /AWD/E-commerce%20platform/register.php');
+    exit;
 }
 
 $stmt->close();
